@@ -291,3 +291,30 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
   padding: 16px; border: 2px dashed #B8C0CF; border-radius: 4px; background: #F1F3F7;
   color: var(--muted); font-weight: 600;
 }
+
+/* Option 3: vacancy tax pays for incentives */
+.pay { margin: 28px 0; padding: 20px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 4px; }
+.pay h3 { margin-top: 0; }
+.pay h4 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: stretch; margin: 16px 0 8px; }
+.flow-step { background: var(--tint); border-left: 4px solid var(--navy); padding: 10px 12px; border-radius: 0 4px 4px 0; }
+.flow-step b { display: block; color: var(--navy); }
+.flow-step span { display: block; font-size: 14px; line-height: 1.4; margin-top: 4px; }
+.flow-arrow { align-self: center; font-size: 26px; color: var(--gold-text); font-weight: 800; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.calc-card { border: 1px solid var(--line); border-radius: 4px; padding: 14px; background: var(--paper); }
+.calc-card.balance { margin-top: 14px; }
+.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin-bottom: 10px; }
+.calc label { font-size: 14px; line-height: 1.35; }
+.calc input, .calc select { width: 100%; padding: 4px 6px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 4px; }
+.calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 12px; font-size: 14px; line-height: 1.6; }
+.calc-out div { display: flex; justify-content: space-between; gap: 8px; }
+.calc-out .big { font-size: 17px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--sky); }
+.calc-out .big.ok b, .bal-headline.ok b { color: #2E7D32; }
+.calc-out .big.short b, .bal-headline.short b { color: #B42318; }
+.bal-headline { font-size: 16px; margin: 0 0 10px; }
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow-arrow { transform: rotate(90deg); justify-self: center; }
+  .calc-grid { grid-template-columns: 1fr; }
+}

@@ -22,79 +22,17 @@
     occupied: { label: "Occupied or in use", color: "#B8B8C8", on: false },
   };
   // Vacant buildings split into housing (candidate units) and everything else
-  const RES_USES = new Set(["Single Family", "2-5 Family", "Residential Condo", "Apartments", "Combination"]);
-  const isRes = v => RES_USES.has(v.use);
+  const isRes = CALC.isRes;
   const VACANT_CATS = {
     res: { label: "Vacant homes (residential)", color: "#000000", on: true, test: isRes },
     other: { label: "Other vacant buildings", color: "#8C8C8C", on: false, test: v => !isRes(v) },
   };
   const resVacant = PROPERTY.vacant.filter(isRes);
-  const RES_UNITS = resVacant.reduce((a, v) => a + (v.units || 0), 0);
   const unitsByHood = {};
   resVacant.forEach(v => { unitsByHood[v.hood] = (unitsByHood[v.hood] || 0) + (v.units || 0); });
 
-  // ---------- Calculators: vacancy tax funds the incentives ----------
-  const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
-  const line = (a, b, cls) => `<div${cls ? ` class="${cls}"` : ""}><span>${a}</span><b>${b}</b></div>`;
-
-  // Step 1, vacancy tax. Taxable vacant buildings: has an assessed value, owner not tax-exempt,
-  // not the Providence Place tax-agreement parcels, and each address/value counted once.
-  const EXEMPT_USES = new Set(["Vote of City", "School", "Church", "Charitable", "Municipal"]);
-  const seenVt = new Set();
-  const TAXABLE = PROPERTY.vacant.filter(v => {
-    if (!v.total || EXEMPT_USES.has(v.use)) return false;
-    const k = v.addr + "|" + v.total;
-    if (seenVt.has(k)) return false;
-    seenVt.add(k);
-    return true;
-  });
-  const isTaxable = v => TAXABLE.includes(v);
-  const vtRate = () => num("vtRate") / 100;
-  function vt() {
-    const list = document.getElementById("vtScope").value === "res" ? TAXABLE.filter(isRes) : TAXABLE;
-    const value = list.reduce((a, v) => a + v.total, 0);
-    const resValue = list.filter(isRes).reduce((a, v) => a + v.total, 0);
-    return { list, value, resValue, revenue: value * vtRate() };
-  }
-
-  // Step 2, incentives
-  const calc = () => ({ hh: num("cHH"), inc: num("cInc"), take: Math.min(100, num("cTake")) / 100, months: num("cMonths") });
-
-  function drawAll() {
-    const t = vt(), c = calc();
-    document.getElementById("vtOut").innerHTML =
-      line("Properties taxed", t.list.length.toLocaleString()) +
-      line("Total assessed value", usd(t.value)) +
-      line("Average tax per property", usd(t.list.length ? t.revenue / t.list.length : 0)) +
-      line("Revenue per year", usd(t.revenue), "big");
-
-    const offered = Math.round(RES_UNITS * c.take);
-    const housed = Math.min(c.hh, offered);
-    const cost = housed * c.inc * c.months;
-    document.getElementById("calcOut").innerHTML =
-      line("Vacant housing units on map", Math.round(RES_UNITS).toLocaleString()) +
-      line("Units owners offer", offered.toLocaleString()) +
-      line("Households housed", housed.toLocaleString()) +
-      line("Still in shelter", Math.max(0, c.hh - housed).toLocaleString()) +
-      line("Cost per household", usd(c.inc * c.months)) +
-      line("Total incentive cost", usd(cost), "big");
-
-    // Balance: homes rented to the city are no longer vacant, so they stop paying the tax
-    const yearly = t.revenue - c.take * t.resValue * vtRate();
-    const raised = yearly * c.months / 12;
-    const gap = raised - cost;
-    const perHH = c.inc * 12;
-    document.getElementById("balOut").innerHTML =
-      line(`Tax raised over ${c.months} months`, usd(raised)) +
-      line(`Incentives paid over ${c.months} months`, usd(cost)) +
-      line("Households the tax can fund", perHH ? Math.floor(yearly / perHH).toLocaleString() : "n/a") +
-      line(gap >= 0 ? "Surplus" : "Shortfall", usd(Math.abs(gap)), "big " + (gap >= 0 ? "ok" : "short"));
-  }
-  ["vtRate", "vtScope", "cHH", "cInc", "cTake", "cMonths"].forEach(id => {
-    document.getElementById(id).addEventListener("input", drawAll);
-    document.getElementById(id).addEventListener("change", drawAll);
-  });
-  drawAll();
+  // Calculators live in calculators.js (shared with index.html)
+  const isTaxable = CALC.isTaxable, vtRate = CALC.vtRate, calc = CALC.incentives;
 
   // ---------- Map, panes, basemap ----------
   const map = L.map("pmap", { zoomSnap: 0.25, minZoom: 11, maxZoom: 19 });

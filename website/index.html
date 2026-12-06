@@ -96,11 +96,60 @@
         <li>
           <h3>From shelter to homes in vacant units</h3>
           <p>A vacancy tax on empty buildings funds incentives for their owners to rent vacant units to the city at below-market rents. The city moves people now in Providence shelters into those units. The money raised from one pays for the other: owners either pay the tax or put the unit to use.</p>
-          <p class="card-note"><strong>Rough numbers (dashboard defaults):</strong> a 0.5% yearly tax on vacant homes raises about $850,000 a year. Once a quarter of those homes are rented to the city and stop paying, it raises about $640,000, enough for a year of $500-a-month incentives for about 106 households. Housing 200 would need a higher rate or another funding source.</p>
+          <p class="card-note"><strong>Paying for itself:</strong> the tax and the incentives are designed to fund each other directly. <a href="#pay-for-itself">Try the numbers below.</a></p>
           <p class="card-note"><strong>Starting point:</strong> about 500 vacant residential buildings with roughly 1,000 units on the city's vacant-property list. Many may need repairs before anyone can live in them.</p>
           <p class="card-note"><strong>Open questions:</strong> the tax rate, how it fits with the city's existing 10% Non-Utilization Tax, what incentive (monthly payment, tax credit, repair grant), how much, for how long, and who provides support services.</p>
         </li>
       </ol>
+
+      <div class="pay" id="pay-for-itself">
+        <h3>One policy pays for the other</h3>
+        <p>Option 3 joins two policies with one pot of money. A <strong>vacancy tax</strong> on empty buildings raises revenue, and that revenue pays <strong>incentives</strong> to owners who rent their vacant units to the city for people leaving Providence shelters. Every owner faces the same choice: leave the unit empty and pay the tax, or fill it and get paid.</p>
+        <div class="flow" aria-label="How the money flows">
+          <div class="flow-step"><b>Vacancy tax</b><span>Owners of empty buildings pay a yearly share of assessed value</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><b>Housing incentive fund</b><span>The tax revenue goes straight into monthly payments</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><b>Units filled</b><span>Owners rent vacant units to the city below market; sheltered households move in</span></div>
+        </div>
+        <p class="note">The loop narrows as it works: each unit filled stops paying the tax. The calculators account for that.</p>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <h4>1. What the vacancy tax raises</h4>
+            <div class="calc">
+              <label for="vtRate">Tax rate per year (% of assessed value)</label>
+              <input id="vtRate" type="number" min="0" step="0.1" value="0.5">
+              <label for="vtScope">Applies to</label>
+              <select id="vtScope">
+                <option value="res" selected>Vacant homes</option>
+                <option value="all">All vacant buildings</option>
+              </select>
+            </div>
+            <div id="vtOut" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <h4>2. What the incentives cost</h4>
+            <div class="calc">
+              <label for="cHH">Sheltered households to move</label>
+              <input id="cHH" type="number" min="0" step="10" value="200">
+              <label for="cInc">Incentive per unit, per month ($)</label>
+              <input id="cInc" type="number" min="0" step="50" value="500">
+              <label for="cTake">Share of vacant units owners offer (%)</label>
+              <input id="cTake" type="number" min="0" max="100" step="5" value="25">
+              <label for="cMonths">Months the incentive lasts</label>
+              <input id="cMonths" type="number" min="1" step="1" value="12">
+            </div>
+            <div id="calcOut" class="calc-out"></div>
+          </div>
+        </div>
+        <div class="calc-card balance">
+          <h4>3. Does the tax pay for the incentives?</h4>
+          <p id="balHeadline" class="bal-headline"></p>
+          <div id="balOut" class="calc-out"></div>
+        </div>
+        <p class="note">All inputs are illustrative placeholders. Vacant buildings and assessed values: City of Providence vacant-property list (2023) and 2026 tax roll. Leaves out tax-exempt owners, the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. The city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26). Same calculators as the <a href="property-map.html">dashboard</a>.</p>
+      </div>
 
       <figure class="slide">
         <div class="slide-slot">Slide placeholder: options overview</div>
@@ -135,5 +184,7 @@
       <p>Student team project, draft. Not affiliated with or endorsed by the City of Providence or the State of Rhode Island. Banner photo: downtown Providence from the Providence River, by <a href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-DehbZEShBcc">Mohammed Shonar</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a> (cropped). Rhode Island coat of arms: public domain, via Wikimedia Commons.</p>
     </div>
   </footer>
+  <script src="data/property_layers.js"></script>
+  <script src="calculators.js"></script>
 </body>
 </html>

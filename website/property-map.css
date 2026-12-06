@@ -165,3 +165,6 @@ body {
 .water-label { color: #3F6F99; font-size: 13px; font-style: italic; font-weight: 600; letter-spacing: .06em; }
 .calc-out .big.ok b { color: #2E7D32; }
 .calc-out .big.short b { color: #B42318; }
+.bal-headline { font-size: 13px; margin: 0 0 8px; }
+.bal-headline.ok b { color: #2E7D32; }
+.bal-headline.short b { color: #B42318; }
