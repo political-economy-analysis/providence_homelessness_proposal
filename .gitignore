@@ -1,0 +1,8 @@
+.DS_Store
+# Source reports (large, third-party): keep locally, not in the repo
+*.pdf
+# Files from the earlier housing-policy project
+README_housingpolicy.md
+assignment.txt
+500px-Coat_of_arms_of_Rhode_Island.svg.png
+__pycache__/

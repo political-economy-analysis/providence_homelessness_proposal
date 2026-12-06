@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Shelter to Homes: Providence Vacant Units</title>
+  <meta name="description" content="Draft dashboard: vacant housing units in Providence that the city could rent below market for people leaving shelters, plus city-owned housing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="property-map.css">
+</head>
+<body>
+  <header class="pm-top">
+    <a class="pm-back" href="index.html#alternatives">← Project</a>
+    <div class="pm-title">
+      <h1>From shelter to homes: Providence's vacant units</h1>
+      <p>Draft dashboard · a vacancy tax that pays owners to house people from Providence shelters in vacant units</p>
+    </div>
+    <button class="pm-toggle" id="pmToggle" aria-controls="pmPanel" aria-expanded="false">Panel</button>
+  </header>
+
+  <div class="pm-body">
+    <aside class="pm-panel" id="pmPanel" aria-label="Dashboard controls">
+      <section class="pm-about">
+        <h2>The idea (draft)</h2>
+        <p>A vacancy tax on empty buildings pays for incentives to their owners. Owners who rent vacant units to the city at below-market rents get a monthly payment, and the city moves households from Providence shelters into those units. The money raised from one pays for the other: owners either pay the tax or put the unit to use.</p>
+      </section>
+
+      <section>
+        <h2>Step 1: Vacancy tax raises the money</h2>
+        <p class="pm-fine">A yearly tax on the assessed value of vacant buildings. All inputs are illustrative.</p>
+        <div class="calc">
+          <label for="vtRate">Tax rate per year (% of assessed value)</label>
+          <input id="vtRate" type="number" min="0" step="0.1" value="0.5">
+          <label for="vtScope">Applies to</label>
+          <select id="vtScope">
+            <option value="res" selected>Vacant homes</option>
+            <option value="all">All vacant buildings</option>
+          </select>
+        </div>
+        <div id="vtOut" class="calc-out"></div>
+        <p class="pm-fine">Leaves out tax-exempt owners (schools, churches, charities, city), the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. Context: the city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26).</p>
+      </section>
+
+      <section>
+        <h2>Step 2: Incentives move people out of shelter</h2>
+        <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
+        <div class="calc">
+          <label for="cHH">Sheltered households to move</label>
+          <input id="cHH" type="number" min="0" step="10" value="200">
+          <label for="cInc">Incentive per unit, per month ($)</label>
+          <input id="cInc" type="number" min="0" step="50" value="500">
+          <label for="cTake">Share of vacant units owners offer (%)</label>
+          <input id="cTake" type="number" min="0" max="100" step="5" value="25">
+          <label for="cMonths">Months the incentive lasts</label>
+          <input id="cMonths" type="number" min="1" step="1" value="12">
+        </div>
+        <div id="calcOut" class="calc-out"></div>
+        <p class="pm-fine">Context: HUD's January 2026 Point-in-Time Count found about 1,820 sheltered people in Rhode Island (2,236 total, 416 unsheltered; HousingWorks RI 2026 Housing Fact Book, p. 13). People, not households, and statewide, not Providence only.</p>
+      </section>
+
+      <section>
+        <h2>Does the tax cover the incentives?</h2>
+        <div id="balOut" class="calc-out"></div>
+        <p class="pm-fine">Units rented to the city are no longer vacant, so their owners stop paying the vacancy tax; the tax raised is reduced to match.</p>
+      </section>
+
+
+
+      <section>
+        <h2>Homeless shelters</h2>
+        <div id="grpShelters"></div>
+        <p class="pm-fine">Dot size shows beds where a count is published; hollow dots have no published count. Domestic-violence shelters are not shown because their locations are confidential. Bed counts come from sources of different dates; confirm before citing.</p>
+      </section>
+
+      <section>
+        <h2>Vacant buildings</h2>
+        <div id="grpVacant"></div>
+        <p class="pm-fine">Mostly privately owned; owner names are not shown. "Residential" means single-family, 2–5 family, condo, apartment or mixed-use, with units from the assessor. The city's list is from 2023, and vacant does not mean move-in ready.</p>
+      </section>
+
+      <section>
+        <h2>City-owned housing and land</h2>
+        <div id="grpParcels"></div>
+        <p class="pm-fine">The Housing Authority's parcels are the city's existing below-market housing. "Land only" means no building value on record.</p>
+      </section>
+
+      <section>
+        <h2>Redevelopment underway</h2>
+        <div id="grpPra"></div>
+        <p class="pm-fine">Sites owned by the Providence Redevelopment Agency, with status from the city's list (last updated February 2024). Click a site for its designated developer and planned use: 4 are for housing, 1 mixed use, 1 a community center, 2 parking, 1 walking trails and 1 not stated. Privately owned redevelopment projects are not on this list. Also underway: the Crossroads Women's Shelter building at 160 Broad St, due in 2027 (see its shelter details).</p>
+      </section>
+
+      <section>
+        <h2>Neighborhoods</h2>
+        <label class="pm-select-label" for="shade">Shade neighborhoods by</label>
+        <select id="shade">
+          <option value="none" selected>Nothing (outlines only)</option>
+          <option value="vacant_units">Vacant housing units</option>
+          <option value="vacant_buildings">Vacant buildings (all)</option>
+          <option value="pct_not_owner_occupied">Homes not owner-occupied (%)</option>
+          <option value="median_value_single_family">Median single-family value</option>
+        </select>
+        <div id="shadeLegend" class="pm-legend"></div>
+        <label class="pm-check"><input type="checkbox" id="hoodLabels" checked> Neighborhood names</label>
+        <label class="pm-select-label" for="basemap">Base map</label>
+        <select id="basemap">
+          <option value="clean" selected>Clean: Providence focus</option>
+          <option value="gray">Light gray (Esri)</option>
+          <option value="positron">Light, minimal (CARTO Positron)</option>
+          <option value="voyager">Streets, soft color (CARTO Voyager)</option>
+          <option value="osm">Streets, detailed (OpenStreetMap)</option>
+          <option value="satellite">Satellite (Esri imagery)</option>
+          <option value="dark">Dark (CARTO Dark Matter)</option>
+          <option value="none">None</option>
+        </select>
+        <div class="pm-actions">
+          <button type="button" id="showAll">Show all layers</button>
+          <button type="button" id="hideAll">Hide all layers</button>
+        </div>
+      </section>
+
+      <section class="pm-about">
+        <h2>About the data</h2>
+        <p id="sources"></p>
+        <p>Built by <code>make_property_map.py</code>. Owner groups are matched by owner name. Student team project, draft; not affiliated with the City of Providence.</p>
+      </section>
+    </aside>
+
+    <main class="pm-mapwrap">
+      <div id="pmap" role="region" aria-label="Map of vacant buildings and city-owned housing in Providence"></div>
+      <div class="pm-card" id="pmCard" hidden>
+        <button type="button" class="pm-close" id="pmClose" aria-label="Close details">×</button>
+        <div id="pmCardBody"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="data/neighborhoods.js"></script>
+  <script src="data/property_layers.js"></script>
+  <script src="data/shelters.js"></script>
+  <script src="data/basemap.js"></script>
+  <script src="property-map.js"></script>
+</body>
+</html>
