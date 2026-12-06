@@ -1,0 +1,26 @@
+/* Shared look for the vacancy tax / incentive calculators.
+   Loaded by index.html and property-map.html so both pages render them identically.
+   Uses each page's palette variables (--navy, --tint, --gold, --line, --muted, --ink, --sky, --text). */
+.calc-sec { padding: 12px 0; border-bottom: 1px solid var(--line); font: 14px/1.5 "Open Sans", "Helvetica Neue", Arial, sans-serif; color: var(--text); }
+.calc-sec h2 {
+  display: block; margin: 0 0 8px; font: 700 12px/1.5 "Montserrat", "Open Sans", Arial, sans-serif;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--navy);
+}
+.calc-sec .pm-fine { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.calc-sec .pm-fine a { color: var(--navy); }
+.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin: 8px 0; }
+.calc label { font-size: 13px; line-height: 1.4; }
+.calc input, .calc select { width: 100%; padding: 4px 6px; font: inherit; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); }
+.calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 10px; font-size: 13px; line-height: 1.5; }
+.calc-out div { display: flex; justify-content: space-between; gap: 8px; }
+.calc-out b { color: var(--ink); }
+.calc-out .big { font-size: 16px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--sky); }
+.calc-out .big.ok b, .bal-headline.ok b { color: #2E7D32; }
+.calc-out .big.short b, .bal-headline.short b { color: #B42318; }
+.bal-headline { font-size: 13px; margin: 0 0 8px; }
+
+/* On the main page: the same sections sit in a white panel like the map's side bar */
+.calc-panel { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 4px 16px; margin-top: 16px; }
+.calc-panel > .calc-sec:last-child { border-bottom: none; }
+.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+@media (max-width: 640px) { .calc-row { grid-template-columns: 1fr; } }

@@ -139,14 +139,6 @@ body {
   font-family: "Montserrat", "Open Sans", Arial, sans-serif;
 }
 
-/* Incentive calculator */
-.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin: 8px 0; }
-.calc label { font-size: 13px; }
-.calc input { width: 100%; padding: 4px 6px; font: inherit; border: 1px solid var(--line); border-radius: 4px; }
-.calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 10px; font-size: 13px; }
-.calc-out div { display: flex; justify-content: space-between; gap: 8px; }
-.calc-out b { color: var(--ink); }
-.calc-out .big { font-size: 16px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--sky); }
 
 .pm-card ul.notes { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
 .pm-card ul.notes li { margin: 3px 0; }
@@ -155,7 +147,6 @@ body {
 /* Neighborhood names stay readable on dark and satellite basemaps */
 #pmap[data-base="satellite"] .hood-label, #pmap[data-base="dark"] .hood-label { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 
-.calc select { width: 100%; font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; }
 
 /* Clean basemap: open water is the map background */
 #pmap[data-base="clean"] { background: #9EC5E6; }
@@ -163,8 +154,3 @@ body {
 .leaflet-tooltip.town-label::before, .leaflet-tooltip.water-label::before { display: none; }
 .town-label { color: #8A867E; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
 .water-label { color: #3F6F99; font-size: 13px; font-style: italic; font-weight: 600; letter-spacing: .06em; }
-.calc-out .big.ok b { color: #2E7D32; }
-.calc-out .big.short b { color: #B42318; }
-.bal-headline { font-size: 13px; margin: 0 0 8px; }
-.bal-headline.ok b { color: #2E7D32; }
-.bal-headline.short b { color: #B42318; }

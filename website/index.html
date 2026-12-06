@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calculators.css">
 </head>
 <body>
   <!--
@@ -114,22 +115,26 @@
         </div>
         <p class="note">The loop narrows as it works: each unit filled stops paying the tax. The calculators account for that.</p>
 
-        <div class="calc-grid">
-          <div class="calc-card">
-            <h4>1. What the vacancy tax raises</h4>
+        <div class="calc-panel">
+          <div class="calc-row">
+          <section class="calc-sec">
+            <h2>Step 1: Vacancy tax raises the money</h2>
+            <p class="pm-fine">A yearly tax on the assessed value of vacant buildings. All inputs are illustrative.</p>
             <div class="calc">
               <label for="vtRate">Tax rate per year (% of assessed value)</label>
               <input id="vtRate" type="number" min="0" step="0.1" value="0.5">
               <label for="vtScope">Applies to</label>
               <select id="vtScope">
-                <option value="res" selected>Vacant homes</option>
-                <option value="all">All vacant buildings</option>
+                <option value="all" selected>All vacant buildings</option>
+                <option value="res">Vacant homes only</option>
               </select>
             </div>
             <div id="vtOut" class="calc-out"></div>
-          </div>
-          <div class="calc-card">
-            <h4>2. What the incentives cost</h4>
+            <p class="pm-fine">Leaves out tax-exempt owners (schools, churches, charities, city), the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. Context: the city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26).</p>
+          </section>
+          <section class="calc-sec">
+            <h2>Step 2: Incentives move people out of shelter</h2>
+            <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
             <div class="calc">
               <label for="cHH">Sheltered households to move</label>
               <input id="cHH" type="number" min="0" step="10" value="200">
@@ -141,14 +146,17 @@
               <input id="cMonths" type="number" min="1" step="1" value="12">
             </div>
             <div id="calcOut" class="calc-out"></div>
+            <p class="pm-fine">Context: HUD's January 2026 Point-in-Time Count found about 1,820 sheltered people in Rhode Island (2,236 total, 416 unsheltered; HousingWorks RI 2026 Housing Fact Book, p. 13). People, not households, and statewide, not Providence only.</p>
+          </section>
           </div>
+          <section class="calc-sec">
+            <h2>Does the tax cover the incentives?</h2>
+            <p id="balHeadline" class="bal-headline"></p>
+            <div id="balOut" class="calc-out"></div>
+            <p class="pm-fine">Units rented to the city are no longer vacant, so their owners stop paying the vacancy tax; the tax raised is reduced to match.</p>
+          </section>
         </div>
-        <div class="calc-card balance">
-          <h4>3. Does the tax pay for the incentives?</h4>
-          <p id="balHeadline" class="bal-headline"></p>
-          <div id="balOut" class="calc-out"></div>
-        </div>
-        <p class="note">All inputs are illustrative placeholders. Vacant buildings and assessed values: City of Providence vacant-property list (2023) and 2026 tax roll. Leaves out tax-exempt owners, the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. The city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26). Same calculators as the <a href="property-map.html">dashboard</a>.</p>
+        <p class="note">The same calculators are on the <a href="property-map.html">dashboard</a>, next to the map of vacant buildings and shelters.</p>
       </div>
 
       <figure class="slide">

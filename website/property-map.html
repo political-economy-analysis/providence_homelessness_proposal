@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
   <link rel="stylesheet" href="property-map.css">
+  <link rel="stylesheet" href="calculators.css">
 </head>
 <body>
   <header class="pm-top">
@@ -28,7 +29,7 @@
         <p>A vacancy tax on empty buildings pays for incentives to their owners. Owners who rent vacant units to the city at below-market rents get a monthly payment, and the city moves households from Providence shelters into those units. The money raised from one pays for the other: owners either pay the tax or put the unit to use.</p>
       </section>
 
-      <section>
+      <section class="calc-sec">
         <h2>Step 1: Vacancy tax raises the money</h2>
         <p class="pm-fine">A yearly tax on the assessed value of vacant buildings. All inputs are illustrative.</p>
         <div class="calc">
@@ -36,15 +37,15 @@
           <input id="vtRate" type="number" min="0" step="0.1" value="0.5">
           <label for="vtScope">Applies to</label>
           <select id="vtScope">
-            <option value="res" selected>Vacant homes</option>
-            <option value="all">All vacant buildings</option>
+            <option value="all" selected>All vacant buildings</option>
+            <option value="res">Vacant homes only</option>
           </select>
         </div>
         <div id="vtOut" class="calc-out"></div>
         <p class="pm-fine">Leaves out tax-exempt owners (schools, churches, charities, city), the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. Context: the city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26).</p>
       </section>
 
-      <section>
+      <section class="calc-sec">
         <h2>Step 2: Incentives move people out of shelter</h2>
         <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
         <div class="calc">
@@ -61,7 +62,7 @@
         <p class="pm-fine">Context: HUD's January 2026 Point-in-Time Count found about 1,820 sheltered people in Rhode Island (2,236 total, 416 unsheltered; HousingWorks RI 2026 Housing Fact Book, p. 13). People, not households, and statewide, not Providence only.</p>
       </section>
 
-      <section>
+      <section class="calc-sec">
         <h2>Does the tax cover the incentives?</h2>
         <p id="balHeadline" class="bal-headline"></p>
         <div id="balOut" class="calc-out"></div>
