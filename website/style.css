@@ -304,3 +304,13 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
   .flow { grid-template-columns: 1fr; }
   .flow-arrow { transform: rotate(90deg); justify-self: center; }
 }
+
+/* Second pill in the top nav sits next to the first */
+.toc .toc-pill { margin-left: 0; }
+/* Link to the calculator page near the top of the main page */
+.calc-cta { display: block; margin: 12px 0 0; padding: 10px 14px; background: var(--slate); color: #fff; border-radius: 4px; text-decoration: none; border-left: 4px solid var(--gold); }
+.calc-cta b { color: var(--gold); }
+.calc-cta span { color: var(--sky); font-size: 15px; }
+.calc-cta:hover { background: #2A3A50; }
+/* Dedicated calculator page */
+.calc-page { padding-top: 24px; }

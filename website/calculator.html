@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vacancy Tax Calculator: Providence Shelter-to-Housing</title>
+  <meta name="description" content="Calculator: can a vacancy tax on empty Providence buildings pay for incentives to house people leaving shelters?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calculators.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-text">
+        <p class="eyebrow">Homelessness in Providence · Draft calculator</p>
+        <h1>Vacancy tax calculator</h1>
+        <p class="lede">Can a tax on vacant buildings pay owners to house people leaving Providence shelters?</p>
+        <p class="byline">Alexander McAllister and team <span class="todo">[add teammates]</span> · Work in progress · Updated December 2026</p>
+      </div>
+      <img class="crest" src="img/ri-coat-of-arms.png" alt="Coat of arms of the State of Rhode Island">
+    </div>
+    <p class="photo-credit">Photo: <a href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-DehbZEShBcc">Mohammed Shonar</a> on <a href="https://unsplash.com/license">Unsplash</a></p>
+  </header>
+
+  <nav class="toc wrap" aria-label="Pages">
+    <a href="index.html">← Project page</a>
+    <a href="index.html#alternatives">Policy options</a>
+    <a class="toc-map" href="property-map.html">Shelter-to-housing map ↗</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="calc-page">
+    <div class="pay" id="calculator">
+      <h3>One policy pays for the other</h3>
+      <p>This is Option 3 of the team's proposal. It joins two policies with one pot of money. A <strong>vacancy tax</strong> on empty buildings raises revenue, and that revenue pays <strong>incentives</strong> to owners who rent their vacant units to the city for people leaving Providence shelters. Every owner faces the same choice: leave the unit empty and pay the tax, or fill it and get paid.</p>
+      <div class="flow" aria-label="How the money flows">
+        <div class="flow-step"><b>Vacancy tax</b><span>Owners of empty buildings pay a yearly share of assessed value</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step"><b>Housing incentive fund</b><span>The tax revenue goes straight into monthly payments</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step"><b>Units filled</b><span>Owners rent vacant units to the city below market; sheltered households move in</span></div>
+      </div>
+      <p class="note">The loop narrows as it works: each unit filled stops paying the tax. The calculators account for that.</p>
+
+      <div class="calc-panel">
+        <div class="calc-row">
+        <section class="calc-sec">
+          <h2>Step 1: Vacancy tax raises the money</h2>
+          <p class="pm-fine">A yearly tax on the assessed value of vacant buildings. All inputs are illustrative.</p>
+          <div class="calc">
+            <label for="vtRate">Tax rate per year (% of assessed value)</label>
+            <input id="vtRate" type="number" min="0" step="0.1" value="0.5">
+            <label for="vtScope">Applies to</label>
+            <select id="vtScope">
+              <option value="all" selected>All vacant buildings</option>
+              <option value="res">Vacant homes only</option>
+            </select>
+          </div>
+          <div id="vtOut" class="calc-out"></div>
+          <p class="pm-fine">Leaves out tax-exempt owners (schools, churches, charities, city), the Providence Place mall (listed 4 times at $709M each under a special tax agreement) and repeated entries. Context: the city's existing Non-Utilization Tax already charges 10% of assessed value on some vacant or neglected properties (Housing Crisis Task Force Report, p. 26).</p>
+        </section>
+        <section class="calc-sec">
+          <h2>Step 2: Incentives move people out of shelter</h2>
+          <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
+          <div class="calc">
+            <label for="cHH">Sheltered households to move</label>
+            <input id="cHH" type="number" min="0" step="10" value="200">
+            <label for="cInc">Incentive per unit, per month ($)</label>
+            <input id="cInc" type="number" min="0" step="50" value="500">
+            <label for="cTake">Share of vacant units owners offer (%)</label>
+            <input id="cTake" type="number" min="0" max="100" step="5" value="25">
+            <label for="cMonths">Months the incentive lasts</label>
+            <input id="cMonths" type="number" min="1" step="1" value="12">
+          </div>
+          <div id="calcOut" class="calc-out"></div>
+          <p class="pm-fine">Context: HUD's January 2026 Point-in-Time Count found about 1,820 sheltered people in Rhode Island (2,236 total, 416 unsheltered; HousingWorks RI 2026 Housing Fact Book, p. 13). People, not households, and statewide, not Providence only.</p>
+        </section>
+        </div>
+        <section class="calc-sec">
+          <h2>Does the tax cover the incentives?</h2>
+          <p id="balHeadline" class="bal-headline"></p>
+          <div id="balOut" class="calc-out"></div>
+          <p class="pm-fine">Units rented to the city are no longer vacant, so their owners stop paying the vacancy tax; the tax raised is reduced to match.</p>
+        </section>
+      </div>
+      <p class="note">The same calculators appear on the <a href="index.html#pay-for-itself">project page</a> and the <a href="property-map.html">map dashboard</a>, where you can see where the vacant buildings and shelters are.</p>
+    </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Student team project, draft. Not affiliated with or endorsed by the City of Providence or the State of Rhode Island. Banner photo: downtown Providence from the Providence River, by <a href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-DehbZEShBcc">Mohammed Shonar</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a> (cropped). Rhode Island coat of arms: public domain, via Wikimedia Commons.</p>
+    </div>
+  </footer>
+  <script src="data/property_layers.js"></script>
+  <script src="calculators.js"></script>
+</body>
+</html>
