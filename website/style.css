@@ -302,17 +302,21 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
 .flow-step span { display: block; font-size: 14px; line-height: 1.4; margin-top: 4px; }
 .flow-arrow { align-self: center; font-size: 26px; color: var(--gold-text); font-weight: 800; }
 .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-.calc-card { border: 1px solid var(--line); border-radius: 4px; padding: 14px; background: var(--paper); }
+/* Calculator cards copy the map panel's look (property-map.css) so both pages match */
+.calc-card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; background: #fff;
+  font: 14px/1.5 "Open Sans", "Helvetica Neue", Arial, sans-serif; color: var(--text); }
 .calc-card.balance { margin-top: 14px; }
-.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin-bottom: 10px; }
-.calc label { font-size: 14px; line-height: 1.35; }
-.calc input, .calc select { width: 100%; padding: 4px 6px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 4px; }
-.calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 12px; font-size: 14px; line-height: 1.6; }
+.pay .calc-card h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin: 8px 0; }
+.calc label { font-size: 13px; }
+.calc input, .calc select { width: 100%; padding: 4px 6px; font: inherit; border: 1px solid var(--line); border-radius: 4px; }
+.calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 10px; font-size: 13px; }
 .calc-out div { display: flex; justify-content: space-between; gap: 8px; }
-.calc-out .big { font-size: 17px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--sky); }
+.calc-out b { color: var(--ink); }
+.calc-out .big { font-size: 16px; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--sky); }
 .calc-out .big.ok b, .bal-headline.ok b { color: #2E7D32; }
 .calc-out .big.short b, .bal-headline.short b { color: #B42318; }
-.bal-headline { font-size: 16px; margin: 0 0 10px; }
+.bal-headline { font-size: 13px; margin: 0 0 8px; }
 @media (max-width: 640px) {
   .flow { grid-template-columns: 1fr; }
   .flow-arrow { transform: rotate(90deg); justify-self: center; }

@@ -17,7 +17,7 @@
   --line: #DEE3EC;
   --paper: #FBFBFD;
   --top-h: 64px;
-  --panel-w: 320px;
+  --panel-w: 380px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -140,7 +140,7 @@ body {
 }
 
 /* Incentive calculator */
-.calc { display: grid; grid-template-columns: 1fr 88px; gap: 6px 10px; align-items: center; margin: 8px 0; }
+.calc { display: grid; grid-template-columns: 1fr 96px; gap: 6px 10px; align-items: center; margin: 8px 0; }
 .calc label { font-size: 13px; }
 .calc input { width: 100%; padding: 4px 6px; font: inherit; border: 1px solid var(--line); border-radius: 4px; }
 .calc-out { background: var(--tint); border-left: 4px solid var(--gold); padding: 8px 10px; font-size: 13px; }
