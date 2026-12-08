@@ -314,3 +314,17 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
 .calc-cta:hover { background: #2A3A50; }
 /* Dedicated calculator page */
 .calc-page { padding-top: 24px; }
+
+/* Final deck: download link, option sub-heads, outcomes matrix, recommendation */
+.deck-link { margin: 20px 0 0; font-size: 15px; }
+.opt-head { margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); color: var(--navy); }
+.matrix { display: table; }
+.matrix td:first-child { font-weight: 700; color: var(--navy); min-width: 180px; }
+.matrix td.r-high { background: #DCEFD9; }
+.matrix td.r-med { background: #FFF3D1; }
+.matrix td.r-low { background: #F8D7D7; }
+.rec { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rec-col { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px; }
+.rec-col h3 { margin-top: 0; }
+.rec-col ul { margin: 0; padding-left: 20px; }
+@media (max-width: 640px) { .rec { grid-template-columns: 1fr; } }

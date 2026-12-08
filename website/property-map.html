@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From Shelter to Homes: Providence Vacant Units</title>
-  <meta name="description" content="Draft dashboard: vacant housing units in Providence that the city could rent below market for people leaving shelters, plus city-owned housing.">
+  <meta name="description" content="Dashboard: vacant housing units in Providence that the city could rent below market for people leaving shelters, plus city-owned housing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
@@ -17,7 +17,7 @@
     <a class="pm-back" href="index.html#alternatives">← Project</a>
     <div class="pm-title">
       <h1>From shelter to homes: Providence's vacant units</h1>
-      <p>Draft dashboard · a vacancy tax that pays owners to house people from Providence shelters in vacant units</p>
+      <p>Dashboard · a vacancy tax that pays owners to house people from Providence shelters in vacant units</p>
     </div>
     <button class="pm-toggle" id="pmToggle" aria-controls="pmPanel" aria-expanded="false">Panel</button>
   </header>
@@ -25,7 +25,7 @@
   <div class="pm-body">
     <aside class="pm-panel" id="pmPanel" aria-label="Dashboard controls">
       <section class="pm-about">
-        <h2>The idea (draft)</h2>
+        <h2>The idea</h2>
         <p>A vacancy tax on empty buildings pays for incentives to their owners. Owners who rent vacant units to the city at below-market rents get a monthly payment, and the city moves households from Providence shelters into those units. The money raised from one pays for the other: owners either pay the tax or put the unit to use.</p>
         <p class="pm-fine"><a href="calculator.html">Open the calculator on its own page →</a></p>
       </section>
@@ -51,7 +51,7 @@
         <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
         <div class="calc">
           <label for="cHH">Sheltered households to move</label>
-          <input id="cHH" type="number" min="0" step="10" value="200">
+          <input id="cHH" type="number" min="0" step="10" value="150">
           <label for="cInc">Incentive per unit, per month ($)</label>
           <input id="cInc" type="number" min="0" step="50" value="500">
           <label for="cTake">Share of vacant units owners offer (%)</label>
@@ -128,7 +128,7 @@
       <section class="pm-about">
         <h2>About the data</h2>
         <p id="sources"></p>
-        <p>Built by <code>make_property_map.py</code>. Owner groups are matched by owner name. Student team project, draft; not affiliated with the City of Providence.</p>
+        <p>Built by <code>make_property_map.py</code>. Owner groups are matched by owner name. Student team project; not affiliated with the City of Providence.</p>
       </section>
     </aside>
 

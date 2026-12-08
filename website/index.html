@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homelessness in Providence</title>
-  <meta name="description" content="Team policy project (draft): homelessness in Providence, RI, and options for moving people from shelters into stable housing.">
+  <meta name="description" content="Supporting Providence's transition of homeless people into permanent housing: problem, criteria, three policy options and a recommendation, prepared for the Providence City Government.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
@@ -13,21 +13,16 @@
 </head>
 <body>
   <!--
-    HOW TO ADD A SLIDE
-    1. Export the slide as PNG (Google Slides: File > Download > PNG) and save it in website/slides/.
-    2. Replace a placeholder <div class="slide-slot">...</div> with:
-         <img src="slides/problem-1.png" alt="Describe what the slide shows">
-       Or embed a whole Google Slides deck (File > Share > Publish to web > Embed) with:
-         <iframe src="PASTE-EMBED-URL" allowfullscreen></iframe>
-    3. Edit the <figcaption> under it.
+    Slides are PNG exports of the FINAL deck (FINAL-Providence-Homelessness-Reformatted.pptx), stored in website/slides/.
+    The full deck is website/slides/Providence-Homelessness-Final-Deck.pdf.
   -->
   <header class="masthead">
     <div class="wrap masthead-inner">
       <div class="masthead-text">
-        <p class="eyebrow">Team policy project · Draft</p>
-        <h1>Homelessness in Providence</h1>
-        <p class="lede">Policy question (draft): how can Providence move people out of homeless shelters and into stable, affordable housing?</p>
-        <p class="byline">Alexander McAllister and team <span class="todo">[add teammates]</span> · Work in progress · Updated December 2026</p>
+        <p class="eyebrow">Policy Analysis and Problem Solving · The Watson School, Brown University · December 2026</p>
+        <h1>Supporting Providence’s Transition of Homeless into Permanent Housing</h1>
+        <p class="lede">From: Rhode Island Coalition to End Homelessness · To: Providence City Government</p>
+        <p class="byline">Aidan Schenk · Nathan Daly · Vince Manni · Rafael Intriago · Alexander McAllister</p>
       </div>
       <img class="crest" src="img/ri-coat-of-arms.png" alt="Coat of arms of the State of Rhode Island">
     </div>
@@ -36,74 +31,125 @@
 
   <nav class="toc wrap" aria-label="Sections">
     <a href="#problem">1. Problem</a>
-    <a href="#data">2. Data</a>
-    <a href="#alternatives">3. Options</a>
-    <a href="#criteria">4. Criteria</a>
+    <a href="#baseline">2. Baseline</a>
+    <a href="#criteria">3. Criteria</a>
+    <a href="#alternatives">4. Options</a>
+    <a href="#outcomes">5. Outcomes</a>
+    <a href="#recommendation">6. Recommendation</a>
+    <a href="#appendix">Appendix</a>
     <a class="toc-map" href="calculator.html">Vacancy tax calculator ↗</a>
     <a class="toc-map toc-pill" href="property-map.html">Shelter-to-housing map ↗</a>
   </nav>
 
   <main class="wrap">
-    <p class="draft-banner">Draft site. The team is still working: grey boxes are placeholders for the team's slides.</p>
-    <a class="calc-cta" href="calculator.html"><b>Vacancy tax calculator →</b> <span>Can a tax on empty buildings pay owners to house people leaving shelters? Try the numbers.</span></a>
+    <p class="deck-link"><a href="slides/Providence-Homelessness-Final-Deck.pdf"><b>Download the full slide deck (PDF) →</b></a></p>
 
     <section id="problem">
       <h2><span class="num">1</span> The problem</h2>
-      <p>Homelessness in Rhode Island is down slightly from last year but far above pre-pandemic levels. On one night in January 2026, HUD's Point-in-Time Count found <strong>2,236 people</strong> experiencing homelessness statewide, more than twice the 1,055 counted in 2019. Most of them, about <strong>1,820</strong>, were in shelters.</p>
-      <div class="stats" aria-label="Rhode Island Point-in-Time Count, 2026">
-        <div class="stat"><b>2,236</b><span>people experiencing homelessness in RI, January 2026</span></div>
-        <div class="stat"><b>~1,820</b><span>of them sheltered (total minus 416 unsheltered)</span></div>
-        <div class="stat"><b>2.1×</b><span>the 2019 count of 1,055</span></div>
-        <div class="stat"><b>−6%</b><span>change from 2025 (2,373)</span></div>
-      </div>
-      <p class="stats-src">Source: <a href="https://www.housingworksri.org/research-policy/publications-reports/fact-books">HousingWorks RI, 2026 Housing Fact Book</a>, p. 13, from HUD's Point-in-Time Count. Statewide figures; the Providence count is <span class="todo">[to add]</span>.</p>
-
-      <figure class="slide">
-        <div class="slide-slot">Slide placeholder: problem overview</div>
-        <figcaption>Slide 1. <span class="todo">[caption]</span></figcaption>
-      </figure>
-      <figure class="slide">
-        <div class="slide-slot">Slide placeholder: who is in Providence's shelters</div>
-        <figcaption>Slide 2. <span class="todo">[caption]</span></figcaption>
-      </figure>
-
       <div class="callout">
-        <h3>Audience</h3>
-        <p><span class="todo">[Team to confirm.]</span> Draft: the Providence City Council and Mayor's office. The Council's 2025 <a href="https://council.providenceri.gov/housinghub/">Housing Crisis Task Force Report</a> calls for Housing First, more permanent supportive housing, and using city-owned property for shelter and housing (pp. 38–41).</p>
+        <h3>Problem statement</h3>
+        <p><strong>Too few homeless people in Providence are transitioning to and maintaining permanent housing.</strong> Our population: sheltered and unsheltered people as they make the move into housing.</p>
       </div>
+
+      <div class="stats" aria-label="Homelessness in Providence">
+        <div class="stat"><b>741 → 1,034</b><span>people counted in Providence, 2022 to 2025: 11.7% a year</span></div>
+        <div class="stat"><b>310 → 228</b><span>unsheltered in Providence, 2025 to 2026</span></div>
+        <div class="stat"><b>55%</b><span>of Rhode Island’s unsheltered count is in Providence (2026)</span></div>
+      </div>
+      <p class="stats-src">Sources: HUD Housing Inventory Count 2022–2025; RI Coalition to End Homelessness PIT 2025, 2026.</p>
+
+      <figure class="slide">
+        <img src="slides/04-scope.png" alt="Bar chart: sheltered and unsheltered homelessness in Providence, 2022 to 2026. The January count rose 40% in three years.">
+        <figcaption>Providence’s January count rose 40% in three years. Source: HUD Housing Inventory Count 2022–2025; RICEH PIT 2025, 2026.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/05-pathway.png" alt="Pathway from homelessness to permanent housing: 246 unsheltered, a shelter waitlist of 100+, 772 emergency beds, 54 households moved via rapid rehousing, and 83.7% staying housed after 12 months.">
+        <figcaption>The pathway from the street to stable housing, and where it narrows: a shelter waitlist of 100+ and only 54 households moved through ESG rapid rehousing in FY2024. Sources: RICEH PIT 2026; HUD HIC 2025; FY2024 CAPER; HUD System Performance Measures FY2024.</figcaption>
+      </figure>
     </section>
 
-    <section id="data">
-      <h2><span class="num">2</span> The data</h2>
+    <section id="baseline">
+      <h2><span class="num">2</span> Baseline: present trends</h2>
+      <p>If current City programs and federal funding continue at today’s levels, homelessness in Providence is likely to stay high, at about 1,000 people.</p>
       <figure class="slide">
-        <div class="slide-slot">Slide placeholder: data sources</div>
-        <figcaption>Slide 3. <span class="todo">[caption]</span></figcaption>
+        <img src="slides/09-shelter-capacity.png" alt="Emergency shelter beds at Providence projects by year, 2022 to 2025, and change in beds by project, 2023 to 2025.">
+        <figcaption>Bottleneck 1: shelter capacity. Emergency shelter beds at Providence projects, HUD Housing Inventory Count.</figcaption>
       </figure>
       <figure class="slide">
-        <div class="slide-slot">Slide placeholder: key figure or table</div>
-        <figcaption>Slide 4. <span class="todo">[caption]</span></figcaption>
+        <img src="slides/10-program-funding.png" alt="Chart of City of Providence CAPER program completion. ESG received $457,959 in 2024, 4.2% of $10.94M across four federal streams.">
+        <figcaption>Current program funding: ESG got $457,959 in 2024, just 4.2% of $10.94M across four federal streams. Source: City of Providence FY2024 CAPER.</figcaption>
       </figure>
+      <figure class="slide">
+        <img src="slides/11-current-effort.png" alt="How successful has the current effort been: four findings on rapid rehousing, shelter programs, outreach, and the 2026 drop in the unsheltered count.">
+        <figcaption>How successful has the current effort been? Sources: FY2024 CAPER; City Outreach Deliverables; RICEH PIT 2025, 2026; City FY26 Housing Progress Report.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/12-baseline-evaluation.png" alt="Baseline evaluation table against the five criteria.">
+        <figcaption>Baseline evaluated against the criteria: homelessness to hover around 1,000 people.</figcaption>
+      </figure>
+    </section>
+
+    <section id="criteria">
+      <h2><span class="num">3</span> Evaluative criteria</h2>
+      <ul class="criteria">
+        <li><strong>Maximize</strong> transitions to permanent housing.</li>
+        <li><strong>Minimize</strong> total costs incurred by the City (cost per transition).</li>
+        <li><strong>Minimize</strong> returns to homelessness.</li>
+        <li><strong>Minimize</strong> administrative burdens on City officials.</li>
+        <li><strong>Maximize</strong> political feasibility.</li>
+      </ul>
     </section>
 
     <section id="alternatives">
-      <h2><span class="num">3</span> Policy options</h2>
+      <h2><span class="num">4</span> Policy options</h2>
       <ol class="cards">
         <li>
-          <h3><span class="todo">[Team option]</span></h3>
-          <p>Placeholder for a teammate's option.</p>
+          <h3>Housing First: Expand Rapid Rehousing</h3>
+          <p>Proven but costly assistance. Grow the City’s rapid rehousing program from 60 to 75 households a year (25% more), with one more case manager, a landlord navigator, and follow-up surveys of every leaver at 6 and 12 months. City cost about $622K, about $124K more than FY26.</p>
         </li>
         <li>
-          <h3><span class="todo">[Team option]</span></h3>
-          <p>Placeholder for a teammate's option.</p>
+          <h3>Expand Amos House Programs at Providence-Based Shelters</h3>
+          <p>Extend Amos House’s proven support programs (emergency services, the Financial Opportunity Center, job training and “A Hand Up”) to new shelter occupants.</p>
         </li>
         <li>
-          <h3>From shelter to homes in vacant units</h3>
-          <p>A vacancy tax on empty buildings funds incentives for their owners to rent vacant units to the city at below-market rents. The city moves people now in Providence shelters into those units. The money raised from one pays for the other: owners either pay the tax or put the unit to use.</p>
-          <p class="card-note"><strong>Paying for itself:</strong> the tax and the incentives are designed to fund each other directly. <a href="#pay-for-itself">Try the numbers below.</a></p>
-          <p class="card-note"><strong>Starting point:</strong> about 500 vacant residential buildings with roughly 1,000 units on the city's vacant-property list. Many may need repairs before anyone can live in them.</p>
-          <p class="card-note"><strong>Open questions:</strong> the tax rate, how it fits with the city's existing 10% Non-Utilization Tax, what incentive (monthly payment, tax credit, repair grant), how much, for how long, and who provides support services.</p>
+          <h3>Fund Rental Assistance through a City-Wide Vacancy Tax</h3>
+          <p>A proposed yearly tax of 0.5% of assessed value on vacant buildings raises revenue one-to-one for rental assistance. The incentive goes to landlords who house residents leaving shelter who work but cannot afford market-rate rent. It funds about 150 moves.</p>
         </li>
       </ol>
+
+      <h3 class="opt-head" id="option-1">Option 1: Housing First, expand rapid rehousing</h3>
+      <figure class="slide">
+        <img src="slides/14-option1-operations.png" alt="Option 1 proposal, operations: staffing, landlord outreach, follow-up surveys and two checkpoints.">
+        <figcaption>The proposal: reach 75 households, with follow-ups. Operations.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/15-option1-costs.png" alt="Option 1 proposal, costs: 25% increase from FY26, City cost about $622K, about $124K more than FY26, follow-up survey $3K to $12K a year.">
+        <figcaption>The proposal: costs. Sources: City of Providence FY2026 Housing Progress Report; FY2024 CAPER; ESG CAPER (Sage); team cost model.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/16-option1-evaluation.png" alt="Option 1 evaluation table against the five criteria.">
+        <figcaption>Evaluation of Option 1.</figcaption>
+      </figure>
+
+      <h3 class="opt-head" id="option-2">Option 2: Expand Amos House programs at Providence shelters</h3>
+      <figure class="slide">
+        <img src="slides/18-option2-amos-house.png" alt="Amos House background: founded in 1976; provides meals, social services, job training and shelter; $9.7 million to programs.">
+        <figcaption>Amos House background. Sources: Amos House website; Amos House Form 990.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/19-option2-programs.png" alt="Amos House programs: emergency services, Financial Opportunity Center, job training, and A Hand Up.">
+        <figcaption>Amos House programs. Sources: Amos House website; Amos House Community Impact Report FY24.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/20-option2-evaluation.png" alt="Option 2 evaluation table against the five criteria.">
+        <figcaption>Evaluation of Option 2.</figcaption>
+      </figure>
+
+      <h3 class="opt-head" id="option-3">Option 3: Fund rental assistance through a vacancy tax</h3>
+      <figure class="slide">
+        <img src="slides/22-option3-vacant-buildings.png" alt="Map of Providence's vacant buildings: 722 properties on the city's vacant-property list, 500 of them homes with about 1,018 housing units.">
+        <figcaption>Providence’s vacant buildings: 722 properties on the City’s vacant-property list. <a href="property-map.html">Explore the full map →</a></figcaption>
+      </figure>
 
       <div class="pay" id="pay-for-itself">
         <h3>One policy pays for the other</h3>
@@ -139,7 +185,7 @@
             <p class="pm-fine">Monthly payments to owners who rent vacant units to the city for sheltered households.</p>
             <div class="calc">
               <label for="cHH">Sheltered households to move</label>
-              <input id="cHH" type="number" min="0" step="10" value="200">
+              <input id="cHH" type="number" min="0" step="10" value="150">
               <label for="cInc">Incentive per unit, per month ($)</label>
               <input id="cInc" type="number" min="0" step="50" value="500">
               <label for="cTake">Share of vacant units owners offer (%)</label>
@@ -162,8 +208,8 @@
       </div>
 
       <figure class="slide">
-        <div class="slide-slot">Slide placeholder: options overview</div>
-        <figcaption>Slide 5. <span class="todo">[caption]</span></figcaption>
+        <img src="slides/25-option3-evaluation.png" alt="Option 3 evaluation table against the five criteria.">
+        <figcaption>Evaluation of Option 3.</figcaption>
       </figure>
 
       <a class="map-cta" href="property-map.html">
@@ -173,25 +219,80 @@
       </a>
     </section>
 
-    <section id="criteria">
-      <h2><span class="num">4</span> Criteria</h2>
-      <ul class="criteria">
-        <li><strong>Effectiveness.</strong> Number of people moved from shelter into stable housing. <span class="todo">[draft]</span></li>
-        <li><strong>Cost.</strong> Cost per household housed, compared with the cost of a shelter bed. <span class="todo">[draft]</span></li>
-        <li><strong>Speed.</strong> How quickly units can be occupied. <span class="todo">[draft]</span></li>
-        <li><strong>Equity.</strong> Who benefits first. <span class="todo">[draft]</span></li>
-        <li><strong>Feasibility.</strong> Political and administrative support. <span class="todo">[draft]</span></li>
-      </ul>
+    <section id="outcomes">
+      <h2><span class="num">5</span> Outcomes matrix</h2>
+      <table class="matrix">
+        <thead>
+          <tr><th>Option</th><th>Maximize housing moves</th><th>Minimize net cost</th><th>Minimize returns</th><th>Minimize administrative burden</th><th>Maximize political feasibility</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td class="r-low">Low</td><td class="r-low">Low</td><td class="r-high">High</td><td class="r-med">Medium</td><td class="r-med">Medium</td></tr>
+          <tr><td>Housing First: Rapid Rehousing</td><td class="r-high">High</td><td class="r-med">Medium</td><td class="r-med">Medium</td><td class="r-med">Medium</td><td class="r-high">High</td></tr>
+          <tr><td>Expand Providence Shelter Capacity</td><td class="r-low">Low</td><td class="r-med">Medium</td><td class="r-low">Low</td><td class="r-high">High</td><td class="r-med">Medium</td></tr>
+          <tr><td>Targeted Rental Assistance funded through a Vacancy Tax</td><td class="r-high">High</td><td class="r-high">High</td><td class="r-med">Medium</td><td class="r-low">Low</td><td class="r-low">Low</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Ratings: High = performs well on the criterion (low cost scores High).</p>
+    </section>
+
+    <section id="recommendation">
+      <h2><span class="num">6</span> Recommendation</h2>
+      <div class="rec">
+        <div class="rec-col">
+          <h3>Primary: expand rapid rehousing and Housing First (Option 1)</h3>
+          <ul>
+            <li>Best record on moving people into housing: 95% of exits.</li>
+            <li>Fund first from unspent ESG and HOME dollars.</li>
+            <li>Add 12-month follow-up to track retention.</li>
+          </ul>
+        </div>
+        <div class="rec-col">
+          <h3>Supplemental: prevention</h3>
+          <ul>
+            <li>Targets the 16.3% who return within a year.</li>
+            <li>Restart prevention spending (0 of 250 delivered).</li>
+            <li>Long term: pursue the vacancy tax option as the housing supply grows.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="appendix">
+      <h2>Appendix</h2>
       <figure class="slide">
-        <div class="slide-slot">Slide placeholder: criteria</div>
-        <figcaption>Slide 6. <span class="todo">[caption]</span></figcaption>
+        <img src="slides/31-baseline-benchmark.png" alt="Unsheltered count by city and unsheltered counts in three Rhode Island cities, 2022 to 2026.">
+        <figcaption>Quantifying “too few”: baseline and benchmark.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/32-shelter-beds-by-org.png" alt="Table of emergency shelter beds at Providence projects by organization, 2023 and 2025.">
+        <figcaption>Emergency shelter beds at Providence projects, by organization.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/33-bottleneck1.png" alt="Outreach encounters: 800 in 2024 (February to December), 3,507 in 2025, 3,664 in 2026 (January to September).">
+        <figcaption>Bottleneck 1: from outreach to shelter. Sources: City Outreach Deliverables, Sept 2026; CODE Final Report, 2023.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/35-bottleneck2.png" alt="48% of Providence renter households are severely cost-burdened; 9,050 pay half their income or more on rent; average renter wage $19.24 against a $33.95 housing wage.">
+        <figcaption>Bottleneck 2: from shelter into permanent housing. Sources: RI Executive Office of Housing, 2026; ACS 2025 B25070; NLIHC / RI DLT; FY2024 CAPER, p. 22.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/36-research-evidence.png" alt="Table of research evidence for each alternative.">
+        <figcaption>Appendix A: research evidence by alternative.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/37-data-gaps.png" alt="Data gaps and pending requests: HMIS, RI Department of Housing, count method, City data.">
+        <figcaption>Appendix B: data gaps and pending requests.</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="slides/38-references.png" alt="List of references.">
+        <figcaption>Appendix C: references.</figcaption>
       </figure>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>Student team project, draft. Not affiliated with or endorsed by the City of Providence or the State of Rhode Island. Banner photo: downtown Providence from the Providence River, by <a href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-DehbZEShBcc">Mohammed Shonar</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a> (cropped). Rhode Island coat of arms: public domain, via Wikimedia Commons.</p>
+      <p>Student team project for Policy Analysis and Problem Solving, The Watson School, Brown University. Not affiliated with or endorsed by the City of Providence, the State of Rhode Island or the Rhode Island Coalition to End Homelessness. Banner photo: downtown Providence from the Providence River, by <a href="https://unsplash.com/photos/a-large-body-of-water-with-a-city-in-the-background-DehbZEShBcc">Mohammed Shonar</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a> (cropped). Rhode Island coat of arms: public domain, via Wikimedia Commons.</p>
     </div>
   </footer>
   <script src="data/property_layers.js"></script>
