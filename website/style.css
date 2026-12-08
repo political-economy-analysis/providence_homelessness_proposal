@@ -40,18 +40,16 @@ strong { color: var(--ink); }
 
 a { color: var(--accent-2); }
 
-/* Banner: white, like the deck's title slide, with the Coalition logo
-   and a two-tone stripe taken from the logo's waves. */
+/* Banner: deck blue with the white Coalition logo, like the deck's
+   problem-statement, executive-summary and closing slides. */
 .masthead {
-  background: #fff;
-  color: var(--text);
-  padding: 36px 0 32px;
-  border-bottom: 6px solid var(--blue);
-  box-shadow: 0 6px 0 var(--cyan);
-  margin-bottom: 6px;
+  background: var(--blue);
+  color: #fff;
+  padding: 32px 0 36px;
+  border-bottom: 6px solid var(--navy);
 }
-.org-logo { display: block; width: 300px; max-width: 70%; height: auto; margin: 0 0 22px; }
-@media (max-width: 600px) { .masthead { padding: 24px 0 22px; } .org-logo { width: 220px; } }
+.org-logo { display: block; width: 260px; max-width: 70%; height: auto; margin: 0 0 26px; }
+@media (max-width: 600px) { .masthead { padding: 22px 0 26px; } .org-logo { width: 200px; } }
 .eyebrow {
   margin: 0 0 8px;
   text-transform: uppercase;
@@ -60,9 +58,9 @@ a { color: var(--accent-2); }
   color: var(--blue);
   font-weight: 700;
 }
-.masthead h1 { color: var(--navy); margin: 0 0 14px; font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
-.lede { font-size: 19px; margin: 0 0 8px; color: var(--text); }
-.byline { margin: 0; font-size: 15px; color: var(--muted); }
+.masthead h1 { color: #fff; margin: 0 0 14px; font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
+.lede { font-size: 19px; margin: 0 0 8px; color: #fff; }
+.byline { margin: 0; font-size: 15px; color: #E3F2FA; }
 
 .toc {
   display: flex;
@@ -306,3 +304,4 @@ h2 { font-weight: 700; letter-spacing: -.01em; }
 footer { background: var(--navy); color: #DCEBF5; border-top: 6px solid var(--cyan); }
 footer a { color: #fff; }
 .stats.three { grid-template-columns: repeat(3, 1fr); }
+.masthead .eyebrow { color: #fff; opacity: .92; }

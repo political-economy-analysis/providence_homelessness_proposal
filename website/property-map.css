@@ -156,4 +156,4 @@ body {
 .town-label { color: #8A867E; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
 .water-label { color: #3F6F99; font-size: 13px; font-style: italic; font-weight: 600; letter-spacing: .06em; }
 
-.pm-logo { height: 40px; width: 40px; background: #fff; border-radius: 6px; padding: 3px; flex: none; }
+.pm-logo { height: 40px; width: 40px; flex: none; }
