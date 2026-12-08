@@ -1,28 +1,29 @@
 :root {
-  /* Palette from the Providence City Council's 2025 Housing Crisis Task Force Report */
-  --slate: #1E2A39;     /* dark panels */
-  --royal: #3655AB;     /* headings, links */
-  --gold: #CB9A18;      /* accent: borders, stripes, text on dark only */
-  --gold-text: #8A6408; /* darker gold for text on light backgrounds */
-  --periwinkle: #7493EA;
+  /* Palette from the Rhode Island Coalition to End Homelessness logo and the final slide deck */
+  --slate: #054580;     /* dark panels: deck navy */
+  --royal: #054580;     /* headings, links: deck navy */
+  --gold: #2FB8E2;      /* accent on dark backgrounds: logo light-blue wave */
+  --gold-text: #017FB0; /* accent text on light backgrounds: deck blue */
+  --periwinkle: #017FB0;
   --navy: var(--royal);
-  --blue: var(--periwinkle);
-  --sky: #DDE4FA;
-  --tint: #F2F5FD;
-  --coral: var(--gold);
-  --peach: #F3E4B8;
-  --ink: #1E2A39;
-  --text: #2F3A4A;
-  --muted: #5B6474;
-  --line: #DEE3EC;
-  --paper: #FBFBFD;
+  --blue: #017FB0;
+  --cyan: #2FB8E2;
+  --sky: #CFE8F5;
+  --tint: #EAF5FB;      /* deck slide background tint */
+  --coral: #017FB0;
+  --peach: #D3ECF8;
+  --ink: #0B2440;
+  --text: #2B3A4C;
+  --muted: #586475;
+  --line: #D6E4EE;
+  --paper: #FFFFFF;
   --top-h: 64px;
   --panel-w: 380px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  font: 14px/1.5 "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  font: 14px/1.5 Calibri, Carlito, "Open Sans", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: var(--paper);
   overflow: hidden;
@@ -136,7 +137,7 @@ body {
 .pm-fine a { color: var(--navy); }
 
 .pm-title h1, .pm-panel h2, .pm-card h3, .pm-actions button, .pm-toggle {
-  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-family: Arial, "Helvetica Neue", sans-serif;
 }
 
 
@@ -154,3 +155,5 @@ body {
 .leaflet-tooltip.town-label::before, .leaflet-tooltip.water-label::before { display: none; }
 .town-label { color: #8A867E; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
 .water-label { color: #3F6F99; font-size: 13px; font-style: italic; font-weight: 600; letter-spacing: .06em; }
+
+.pm-logo { height: 40px; width: 40px; background: #fff; border-radius: 6px; padding: 3px; flex: none; }

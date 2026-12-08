@@ -1,9 +1,9 @@
 /* Shared look for the vacancy tax / incentive calculators.
    Loaded by index.html and property-map.html so both pages render them identically.
    Uses each page's palette variables (--navy, --tint, --gold, --line, --muted, --ink, --sky, --text). */
-.calc-sec { padding: 12px 0; border-bottom: 1px solid var(--line); font: 14px/1.5 "Open Sans", "Helvetica Neue", Arial, sans-serif; color: var(--text); }
+.calc-sec { padding: 12px 0; border-bottom: 1px solid var(--line); font: 14px/1.5 Calibri, Carlito, "Open Sans", "Helvetica Neue", Arial, sans-serif; color: var(--text); }
 .calc-sec h2 {
-  display: block; margin: 0 0 8px; font: 700 12px/1.5 "Montserrat", "Open Sans", Arial, sans-serif;
+  display: block; margin: 0 0 8px; font: 700 12px/1.5 Arial, "Helvetica Neue", sans-serif;
   text-transform: uppercase; letter-spacing: .06em; color: var(--navy);
 }
 .calc-sec .pm-fine { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
